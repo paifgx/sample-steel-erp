@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: steel-erp
+  datasource:
+    url: jdbc:postgresql://srv-db01.hkm.local:5432/steelerp
+    username: ${DB_USER:steelerp_app}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: prod
+
+# SAP-Verbindung
+sap:
+  jco:
+    host: sap-ecc.hkm.local
+    system-number: "00"
+    client: "100"
+    user: ${SAP_USER:RFC_STEELERP}
+    password: ${SAP_PASSWORD:}
+    language: DE
+    pool-capacity: 5
+    peak-limit: 10
+
+# Hochofen-Telemetrie
+blast-furnace:
+  polling-interval-ms: 5000
+  temperature:
+    warning-threshold: 1480
+    critical-threshold: 1520
+    max-allowed: 1550
+  pressure:
+    warning-threshold: 3.2
+    critical-threshold: 3.8
+
+# Qualitaetspruefung
+quality:
+  slab:
+    min-thickness-mm: 200
+    max-thickness-mm: 260
+    surface-score-min: 7.0
+  chemical:
+    carbon-max-percent: 0.25
+    sulfur-max-percent: 0.035
+    phosphorus-max-percent: 0.04
+
+# Alarme
+alarm:
+  email:
+    enabled: true
+    recipients: schichtleiter@hkm.de,leitstand@hkm.de
+  sms:
+    enabled: false
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus

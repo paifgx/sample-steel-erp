@@ -1,0 +1,36 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://srv-db01.hkm.local:5432/steelerp_prod
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+  jpa:
+    hibernate:
+      ddl-auto: none
+
+# Produktiv: kuerzeres Polling, strengere Schwellwerte
+blast-furnace:
+  polling-interval-ms: 2000
+  temperature:
+    warning-threshold: 1470
+    critical-threshold: 1510
+
+alarm:
+  email:
+    enabled: true
+  sms:
+    enabled: true
+    recipients: "+4920312345678"
+
+server:
+  port: 8443
+  ssl:
+    enabled: true
+    key-store: classpath:keystore.p12
+    key-store-password: ${SSL_KEYSTORE_PASSWORD}
+
+logging:
+  level:
+    de.hkm.steelerp: INFO
+    org.springframework.security: WARN
